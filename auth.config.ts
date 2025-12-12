@@ -4,6 +4,8 @@ export const authConfig = {
   pages: {
     signIn: "/login",
   },
+  // Trust Netlify domains for authentication
+  trustHost: true, // This allows NextAuth to work on Netlify (and other hosting platforms)
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user
