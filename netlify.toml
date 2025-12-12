@@ -1,0 +1,18 @@
+# Netlify Configuration for Next.js 15
+# The @netlify/plugin-nextjs handles most configuration automatically
+
+[build]
+  # Build command - Netlify will auto-detect, but we specify it explicitly
+  command = "npm run build"
+  
+  # The Next.js plugin handles the publish directory automatically
+  # No need to specify publish directory when using the plugin
+
+# Next.js plugin - Required for proper Next.js support on Netlify
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Environment variables (set these in Netlify dashboard, not here)
+# AUTH_SECRET - Required for NextAuth.js
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+
